@@ -14,7 +14,7 @@ export const signup = async (user: Partial<User>) => {
   const response = await axiosWithCredentials.post(`${USERS_API}/signup`, user);
   return response.data;
 };
-export const updateUser = async (user: User) => {
+export const updateUser = async (user: Partial<User> & { _id: string }) => {
   const response = await axiosWithCredentials.put(`${USERS_API}/${user._id}`, user);
   return response.data;
 };
@@ -26,8 +26,28 @@ export const signout = async () => {
   const response = await axiosWithCredentials.post(`${USERS_API}/signout`);
   return response.data;
 };
-// People table (§5.4.9): create a user without signing in as them
 export const createUser = async (user: Partial<User>) => {
   const response = await axiosWithCredentials.post(USERS_API, user);
+  return response.data;
+};
+// Chapter 6 (§6.2.6): Admin user queries & deletion
+export const findAllUsers = async () => {
+  const response = await axiosWithCredentials.get(USERS_API);
+  return response.data;
+};
+export const findUsersByRole = async (role: string) => {
+  const response = await axiosWithCredentials.get(`${USERS_API}?role=${encodeURIComponent(role)}`);
+  return response.data;
+};
+export const findUsersByPartialName = async (name: string) => {
+  const response = await axiosWithCredentials.get(`${USERS_API}?name=${encodeURIComponent(name)}`);
+  return response.data;
+};
+export const findUserById = async (id: string) => {
+  const response = await axiosWithCredentials.get(`${USERS_API}/${id}`);
+  return response.data;
+};
+export const deleteUser = async (userId: string) => {
+  const response = await axiosWithCredentials.delete(`${USERS_API}/${userId}`);
   return response.data;
 };

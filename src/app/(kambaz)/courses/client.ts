@@ -12,6 +12,10 @@ const MODULES_API = `${HTTP_SERVER}/api/modules`;
 const ASSIGNMENTS_API = `${HTTP_SERVER}/api/assignments`;
 
 // Courses (§5.4.5)
+export const findCourseById = async (courseId: string) => {
+  const { data } = await axios.get(`${COURSES_API}/${courseId}`);
+  return data;
+};
 export const fetchAllCourses = async () => {
   const { data } = await axios.get(COURSES_API);
   return data;
